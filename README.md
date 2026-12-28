@@ -1,6 +1,6 @@
 # guide-triage
 
-[![tests](https://github.com/YOUR-USERNAME/guide-triage/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR-USERNAME/guide-triage/actions)
+[![tests](https://github.com/ewei7596/guide-triage/actions/workflows/tests.yml/badge.svg)](https://github.com/ewei7596/guide-triage/actions)
 
 CRISPR guide design and off-target triage for **non-model *Drosophila* genomes**
 (e.g. *D. miranda*, *D. pseudoobscura*), where web tools like CHOPCHOP often lack the genome.
