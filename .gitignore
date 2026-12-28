@@ -1,0 +1,23 @@
+# data (large genome files stay out of git)
+data/*
+!data/.gitkeep
+*.fna
+*.fna.gz
+*.gff
+*.gff.gz
+*.fa
+*.fasta
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

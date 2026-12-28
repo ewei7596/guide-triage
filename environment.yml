@@ -1,0 +1,16 @@
+name: guidetool
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+  - biopython
+  - pandas
+  - numpy
+  - pytest
+  # Needed from Phase 5B onward (may require OpenCL runtime, see README):
+  # - cas-offinder
+  - pip
+  - pip:
+      - -e .
