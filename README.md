@@ -41,6 +41,8 @@ scripts/download_data.sh GCF_000001215.4      # D. melanogaster (start here)
 guidetool --genome data/GCF_000001215.4/ncbi_dataset/data/GCF_000001215.4/*.fna \
           --gff    data/GCF_000001215.4/ncbi_dataset/data/GCF_000001215.4/genomic.gff \
           --gene w --flank 1000 --out white_guides.csv
+
+See [examples/SPOT_CHECK.md](examples/SPOT_CHECK.md) for how to spot-check guides.
 ```
 
 Output columns: `guide, pam, strand, start, end, cut_pos, cds_exon, gc, longest_run, selfcomp_kmers, pass_*`.
