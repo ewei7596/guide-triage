@@ -22,6 +22,10 @@ def build_parser():
     p.add_argument("--selfcomp-k", type=int, default=4, help="k-mer size for self-complementarity (default 4)")
     p.add_argument("--max-selfcomp", type=int, default=0, help="allowed self-complementary k-mers (default 0)")
     p.add_argument("--no-selfcomp", action="store_true", help="do not reject guides for self-complementarity")
+    p.add_argument("--rnafold", action="store_true",
+                   help="also reject guides that fold strongly on themselves (needs ViennaRNA)")
+    p.add_argument("--min-mfe", type=float, default=-3.0,
+                   help="with --rnafold: reject guides with free energy below this, kcal/mol (default -3.0)")
     return p
 
 
@@ -44,6 +48,8 @@ def main(argv=None):
         k=args.selfcomp_k,
         max_selfcomp=args.max_selfcomp,
         use_selfcomp=not args.no_selfcomp,
+        use_rnafold=args.rnafold,
+        min_mfe=args.min_mfe,
     )
 
     cands.to_csv(args.out, index=False)
@@ -52,5 +58,6 @@ def main(argv=None):
     print(f"{args.gene}: {len(cands)} candidates, {n_pass} pass filters, {n_cds} of those cut inside CDS")
     print("Rejected by filter:",
           {name: int((~cands[col]).sum()) for name, col in
-           [("gc", "pass_gc"), ("homopolymer", "pass_homopolymer"), ("selfcomp", "pass_selfcomp")]})
+           [("gc", "pass_gc"), ("homopolymer", "pass_homopolymer"), ("selfcomp", "pass_selfcomp"),
+            ("rnafold", "pass_rnafold")] if col in cands.columns})
     print(f"Wrote {args.out}")

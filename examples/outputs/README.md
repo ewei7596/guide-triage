@@ -14,4 +14,4 @@ pass_* (filter results), pass_all_filters, fail_reason.
 
 Coordinates are 1-based inclusive. Off-target search is not included yet.
 
-Pass rate: default 366/837, '--no-selfcomp' 487/837, '--selfcomp-k 5' 447/837.
+Pass rate: default 366/837, '--no-selfcomp' 487/837, '--selfcomp-k 5' 447/837, '--rnafold' 315/837.

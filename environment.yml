@@ -11,6 +11,8 @@ dependencies:
   - pytest
   # Needed from Phase 5B onward (may require OpenCL runtime, see README):
   # - cas-offinder
+  # Optional RNA-folding filter (--rnafold):
+  # - viennarna
   - pip
   - pip:
       - -e .
