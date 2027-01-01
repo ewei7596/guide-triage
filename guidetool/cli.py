@@ -16,6 +16,12 @@ def build_parser():
     p.add_argument("--gene", required=True, help="gene name or ID, e.g. w")
     p.add_argument("--flank", type=int, default=1000, help="bp of flanking sequence (default 1000)")
     p.add_argument("--out", default="guides.csv", help="output CSV")
+    p.add_argument("--gc-min", type=float, default=0.40, help="minimum GC fraction (default 0.40)")
+    p.add_argument("--gc-max", type=float, default=0.70, help="maximum GC fraction (default 0.70)")
+    p.add_argument("--max-homopolymer", type=int, default=3, help="longest allowed single-base run (default 3)")
+    p.add_argument("--selfcomp-k", type=int, default=4, help="k-mer size for self-complementarity (default 4)")
+    p.add_argument("--max-selfcomp", type=int, default=0, help="allowed self-complementary k-mers (default 0)")
+    p.add_argument("--no-selfcomp", action="store_true", help="do not reject guides for self-complementarity")
     return p
 
 
@@ -30,10 +36,21 @@ def main(argv=None):
 
     cds = get_cds_exons(features, args.gene)
     cands = annotate_cut_exon(cands, cds)
-    cands = apply_filters(cands)
+    cands = apply_filters(
+        cands,
+        gc_low=args.gc_min,
+        gc_high=args.gc_max,
+        max_homopolymer=args.max_homopolymer,
+        k=args.selfcomp_k,
+        max_selfcomp=args.max_selfcomp,
+        use_selfcomp=not args.no_selfcomp,
+    )
 
     cands.to_csv(args.out, index=False)
     n_pass = int(cands["pass_all_filters"].sum())
     n_cds = int(((cands["cds_exon"] > 0) & cands["pass_all_filters"]).sum())
     print(f"{args.gene}: {len(cands)} candidates, {n_pass} pass filters, {n_cds} of those cut inside CDS")
+    print("Rejected by filter:",
+          {name: int((~cands[col]).sum()) for name, col in
+           [("gc", "pass_gc"), ("homopolymer", "pass_homopolymer"), ("selfcomp", "pass_selfcomp")]})
     print(f"Wrote {args.out}")
